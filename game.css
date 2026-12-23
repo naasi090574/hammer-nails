@@ -1,0 +1,95 @@
+﻿* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #48230e;
+}
+
+.game {
+  --scale: 1;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1671px;
+  height: 939.9375px;
+  overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--scale));
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.nail {
+  position: absolute;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nail:focus-visible {
+  outline: 3px solid #fff4cd;
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+.nail:disabled, .game[aria-busy="true"] .nail {
+  cursor: default;
+}
+
+.nail img {
+  position: absolute;
+  top: 0;
+  height: auto;
+  transform: translateY(var(--nail-depth, 0px));
+  clip-path: polygon(
+    23% 12.5%, 24% 10.1%, 27% 7.7%, 32% 5.5%, 39% 3.7%,
+    46% 2.8%, 54% 2.8%, 61% 3.7%, 68% 5.5%, 73% 7.7%,
+    75% 10.1%, 76.2% 12.5%, 76.2% 16.3%, 74% 18.3%,
+    69% 20.4%, 60.5% 22.1%, 60.5% 79.6%, 50% 96%, 38.4% 79.6%,
+    38.4% 22.1%, 30% 20.4%, 25% 18.3%, 23% 16.3%
+  );
+  pointer-events: none;
+}
+
+.nail-shaft {
+  mask-image: linear-gradient(transparent 22%, #000 22%);
+}
+
+.nail-head {
+  mask-image: linear-gradient(#000 22.1%, transparent 22.1%);
+}
+
+.hole-rim {
+  position: absolute;
+  inset: 0;
+  background: url("./background.png") no-repeat;
+  background-size: 1671px 939.9375px;
+  pointer-events: none;
+}
+
+.hammer {
+  --face-x: 406.58px;
+  --face-y: 165.08px;
+  position: absolute;
+  z-index: 1;
+  top: calc(-1 * var(--face-y));
+  left: calc(-1 * var(--face-x));
+  width: 490px;
+  transform-origin: var(--face-x) var(--face-y);
+  pointer-events: none;
+}
+
